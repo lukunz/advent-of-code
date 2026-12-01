@@ -225,6 +225,10 @@ name = "aoc2025-day12"
 version = "0.1.0"
 
 [[package]]
+name = "aoc2026-day01"
+version = "0.1.0"
+
+[[package]]
 name = "aod2023"
 version = "0.1.0"
 dependencies = [
