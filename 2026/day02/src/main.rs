@@ -3,12 +3,12 @@ fn parse(input: &str) -> Vec<i64> {
 
     for c in input.trim().chars() {
         data.push(match c {
-            'r' => 0,
-            'o' => 1,
-            'y' => 2,
-            'g' => 3,
-            'b' => 4,
-            'v' => 5,
+            'o' => 0,
+            'y' => 1,
+            'g' => 2,
+            'b' => 3,
+            'v' => 4,
+            'r' => 5,
             e => panic!("unknown input '{}'", e)
         });
     }
@@ -17,23 +17,14 @@ fn parse(input: &str) -> Vec<i64> {
 }
 
 fn distance(a: i64, b: i64) -> i64 {
-    let dist = b - a % 6;
-
-    if dist < 0 {
-        dist + 6
-    } else if dist == 0 {
-        6
-    } else {
-        dist
+    match (b + 6 - a) % 6 {
+        0 => 6,
+        d => d,
     }
 }
 
-fn main() {
-    let data = include_str!("../../../inputs/2026/day02.txt");
-
-    let program = parse(data);
-
-    let mut start = 0;
+fn calculate_distance(program: &[i64]) -> i64 {
+    let mut start = 5;
     let mut total_distance = 0;
 
     for &i in program.iter() {
@@ -41,5 +32,17 @@ fn main() {
         start = i;
     }
 
-    println!("Part 1: {}", total_distance);
+    total_distance
+}
+
+fn main() {
+    let data = include_str!("../../../inputs/2026/day02.txt");
+
+    let mut program = parse(data);
+
+    println!("Part 1: {}", calculate_distance(&program));
+
+    program.sort_unstable_by(|a, b| b.cmp(a));
+
+    println!("Part 2: {}", calculate_distance(&program));
 }
