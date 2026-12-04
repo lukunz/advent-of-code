@@ -50,8 +50,10 @@ fn main() {
             }
             Some((_, amount)) => {
                 operations.push(Operation::Noop);
-                operations.push(Operation::AddX(amount.parse().expect("Error parsing input")));
-            },
+                operations.push(Operation::AddX(
+                    amount.parse().expect("Error parsing input"),
+                ));
+            }
         }
     }
 

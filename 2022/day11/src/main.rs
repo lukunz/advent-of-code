@@ -14,7 +14,7 @@ struct Monkey {
 enum Operation {
     Add(u64),
     Multiply(u64),
-    Square
+    Square,
 }
 
 fn parse_monkey(input: &str) -> Monkey {
@@ -27,11 +27,13 @@ fn parse_monkey(input: &str) -> Monkey {
         fail_target: 0,
     };
 
-    let lines = input.lines().map(|line| line.split_whitespace().collect::<Vec<&str>>());
+    let lines = input
+        .lines()
+        .map(|line| line.split_whitespace().collect::<Vec<&str>>());
 
     for line in lines {
         match line[0] {
-            "Monkey" => {},
+            "Monkey" => {}
             "Starting" => monkey.items = parse_items(&line[2..]),
             "Operation:" => monkey.operation = parse_operation(&line[4..]),
             "Test:" => monkey.test = line[3].parse().expect("Can't parse input"),
@@ -39,7 +41,7 @@ fn parse_monkey(input: &str) -> Monkey {
                 "true:" => monkey.success_target = line[5].parse().expect("Can't parse input"),
                 "false:" => monkey.fail_target = line[5].parse().expect("Can't parse input"),
                 _ => panic!("Can't parse input '{}'", line[1]),
-            }
+            },
             _ => panic!("Can't parse input '{}'", line[0]),
         }
     }
@@ -57,11 +59,11 @@ fn parse_items(input: &[&str]) -> Vec<u64> {
 
 fn parse_operation(input: &[&str]) -> Operation {
     match input[0] {
-        "+" =>  Operation::Add(input[1].parse().expect("Can't parse input")),
+        "+" => Operation::Add(input[1].parse().expect("Can't parse input")),
         "*" => match input[1] {
             "old" => Operation::Square,
             number => Operation::Multiply(number.parse().expect("Can't parse input")),
-        }
+        },
         _ => panic!("Can't parse input"),
     }
 }
@@ -103,7 +105,10 @@ fn run_round(monkeys: &mut Vec<Monkey>, calm_down: bool) {
 }
 
 fn part_one(data: &str) {
-    let mut monkeys: Vec<Monkey> = data.split("\n\n").map(|input| parse_monkey(input)).collect();
+    let mut monkeys: Vec<Monkey> = data
+        .split("\n\n")
+        .map(|input| parse_monkey(input))
+        .collect();
 
     for _ in 0..20 {
         run_round(&mut monkeys, true);
@@ -117,15 +122,26 @@ fn part_one(data: &str) {
         println!("{:?}", monkey);
     }
 
-    let mut item_counts: Vec<u64> = monkeys.iter().map(|monkey| monkey.inspected_item_count).collect();
+    let mut item_counts: Vec<u64> = monkeys
+        .iter()
+        .map(|monkey| monkey.inspected_item_count)
+        .collect();
     item_counts.sort();
-    let monkey_business = item_counts.into_iter().rev().take(2).reduce(|a, b| a * b).unwrap();
+    let monkey_business = item_counts
+        .into_iter()
+        .rev()
+        .take(2)
+        .reduce(|a, b| a * b)
+        .unwrap();
 
     println!("{}", monkey_business);
 }
 
 fn part_two(data: &str) {
-    let mut monkeys: Vec<Monkey> = data.split("\n\n").map(|input| parse_monkey(input)).collect();
+    let mut monkeys: Vec<Monkey> = data
+        .split("\n\n")
+        .map(|input| parse_monkey(input))
+        .collect();
 
     for _ in 0..10000 {
         run_round(&mut monkeys, false);
@@ -139,9 +155,17 @@ fn part_two(data: &str) {
         println!("{:?}", monkey);
     }
 
-    let mut item_counts: Vec<u64> = monkeys.iter().map(|monkey| monkey.inspected_item_count).collect();
+    let mut item_counts: Vec<u64> = monkeys
+        .iter()
+        .map(|monkey| monkey.inspected_item_count)
+        .collect();
     item_counts.sort();
-    let monkey_business = item_counts.into_iter().rev().take(2).reduce(|a, b| a * b).unwrap();
+    let monkey_business = item_counts
+        .into_iter()
+        .rev()
+        .take(2)
+        .reduce(|a, b| a * b)
+        .unwrap();
 
     println!("{}", monkey_business);
 }

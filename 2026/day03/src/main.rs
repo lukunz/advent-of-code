@@ -81,10 +81,7 @@ fn part2(map: &Map) -> usize {
     pairs
         .iter()
         .map(|(p1, p2)| {
-            let v = (
-                (p2.y as i64 - p1.y as i64),
-                -(p2.x as i64 - p1.x as i64),
-            );
+            let v = ((p2.y as i64 - p1.y as i64), -(p2.x as i64 - p1.x as i64));
             let p3 = (p1.x as i64 + v.0, p1.y as i64 + v.1);
             let p4 = (p2.x as i64 + v.0, p2.y as i64 + v.1);
 

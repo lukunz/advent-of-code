@@ -46,17 +46,26 @@ mod tests {
 
     #[test]
     fn test_example_3() {
-        assert_eq!(find_start("nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", 4).unwrap(), 10);
+        assert_eq!(
+            find_start("nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", 4).unwrap(),
+            10
+        );
     }
 
     #[test]
     fn test_example_4() {
-        assert_eq!(find_start("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", 4).unwrap(), 11);
+        assert_eq!(
+            find_start("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", 4).unwrap(),
+            11
+        );
     }
 
     #[test]
     fn test_example_5() {
-        assert_eq!(find_start("mjqjpqmgbljsphdztnvjfqwrcgsmlb", 14).unwrap(), 19);
+        assert_eq!(
+            find_start("mjqjpqmgbljsphdztnvjfqwrcgsmlb", 14).unwrap(),
+            19
+        );
     }
 
     #[test]
@@ -71,11 +80,17 @@ mod tests {
 
     #[test]
     fn test_example_8() {
-        assert_eq!(find_start("nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", 14).unwrap(), 29);
+        assert_eq!(
+            find_start("nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg", 14).unwrap(),
+            29
+        );
     }
 
     #[test]
     fn test_example_9() {
-        assert_eq!(find_start("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", 14).unwrap(), 26);
+        assert_eq!(
+            find_start("zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw", 14).unwrap(),
+            26
+        );
     }
 }

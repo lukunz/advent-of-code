@@ -306,10 +306,7 @@ fn walk<'a>(
         .graph
         .nodes
         .iter()
-        .filter(|(id, _)| {
-            *id != &node_id
-                && (!game_state.visited_nodes.contains_key(id))
-        })
+        .filter(|(id, _)| *id != &node_id && (!game_state.visited_nodes.contains_key(id)))
         .map(|(id, _)| *id)
         .collect();
 
@@ -349,7 +346,12 @@ fn part_one(file: &str) -> u32 {
 
     let distances = calculate_distances(&mut graph);
 
-    let game_state = walk(parse_node_id("AA"), &distances, GameState::from(&graph), Vec::new());
+    let game_state = walk(
+        parse_node_id("AA"),
+        &distances,
+        GameState::from(&graph),
+        Vec::new(),
+    );
 
     game_state.score()
 }
@@ -442,7 +444,12 @@ mod test {
 
         let distances = calculate_distances(&mut graph);
 
-        let game_state = walk(parse_node_id("AA"), &distances, GameState::from(&graph), Vec::new());
+        let game_state = walk(
+            parse_node_id("AA"),
+            &distances,
+            GameState::from(&graph),
+            Vec::new(),
+        );
 
         assert_eq!(28 * 13 + 26 * 2, game_state.score());
     }

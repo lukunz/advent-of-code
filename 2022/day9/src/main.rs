@@ -67,7 +67,7 @@ fn part_one(actions: &Vec<Action>) -> usize {
 }
 
 fn part_two(actions: &Vec<Action>) -> usize {
-    let mut rope: Vec<Point> = (0..10).map(|_| Point { x: 0, y: 0}).collect();
+    let mut rope: Vec<Point> = (0..10).map(|_| Point { x: 0, y: 0 }).collect();
     let mut visited_points = HashSet::new();
 
     for action in actions {
@@ -115,7 +115,10 @@ fn part_two(actions: &Vec<Action>) -> usize {
 }
 
 fn move_tail(head: &Point, tail: &Point) -> Point {
-    let mut new_tail = Point { x: tail.x, y: tail.y };
+    let mut new_tail = Point {
+        x: tail.x,
+        y: tail.y,
+    };
     let x_distance = head.x - tail.x;
     let y_distance = head.y - tail.y;
 

@@ -9,7 +9,7 @@ fn parse(input: &str) -> Vec<i64> {
             'b' => 3,
             'v' => 4,
             'r' => 5,
-            e => panic!("unknown input '{}'", e)
+            e => panic!("unknown input '{}'", e),
         });
     }
 
