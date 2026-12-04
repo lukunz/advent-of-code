@@ -28,7 +28,7 @@ fn parse_step(step: &str) -> (&str, Operation, Option<u32>) {
     }
 }
 
-fn sort_into_boxes(steps: Vec<&str>) -> HashMap<u8, Vec<Lens>> {
+fn sort_into_boxes(steps: Vec<&str>) -> HashMap<u8, Vec<Lens<'_>>> {
     let mut boxes: HashMap<u8, Vec<Lens>> = HashMap::new();
 
     for (label, operation, focal_length) in steps.iter().map(|step| parse_step(step)) {

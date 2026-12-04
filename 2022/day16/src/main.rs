@@ -300,7 +300,7 @@ fn walk<'a>(
     }
 
     let best_game_state = game_state.clone();
-    let node = game_state.graph.nodes.get(&node_id).unwrap();
+    let _node = game_state.graph.nodes.get(&node_id).unwrap();
 
     let neighbour_ids: Vec<u32> = game_state
         .graph
@@ -356,7 +356,7 @@ fn part_one(file: &str) -> u32 {
     game_state.score()
 }
 
-fn calculate_distances(mut graph: &mut Graph) -> BTreeMap<(u32, u32), u32> {
+fn calculate_distances(graph: &mut Graph) -> BTreeMap<(u32, u32), u32> {
     let node_ids: Vec<u32> = graph.nodes.keys().map(|x| x.to_owned()).collect();
     let mut distances = BTreeMap::new();
 

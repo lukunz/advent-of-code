@@ -62,7 +62,7 @@ impl<'a> Directory<'a> {
     }
 }
 
-fn parse_line(line: &str) -> Result<Statement, &'static str> {
+fn parse_line(line: &str) -> Result<Statement<'_>, &'static str> {
     let (first, rest) = line.split_once(' ').ok_or("Unknown line format")?;
 
     match first {
@@ -79,7 +79,7 @@ fn parse_line(line: &str) -> Result<Statement, &'static str> {
     }
 }
 
-fn parse_input(input: &str) -> Result<Vec<Statement>, &'static str> {
+fn parse_input(input: &str) -> Result<Vec<Statement<'_>>, &'static str> {
     input.lines().map(|line| parse_line(line)).collect()
 }
 
