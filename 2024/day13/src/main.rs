@@ -104,7 +104,7 @@ fn parse_price(input: &str) -> (usize, usize) {
 }
 
 fn main() {
-    let data = include_str!("../day13.txt");
+    let data = aoc::input(2024, 13);
 
     let mut machines = data
         .split("\n\n")

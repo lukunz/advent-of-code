@@ -125,7 +125,8 @@ fn part2(edges: &[Edge], points: &[Point]) -> usize {
 }
 
 fn main() {
-    let input = include_str!("../day08.txt");
+    let input = aoc::input(2025, 8);
+    let input = input.as_str();
 
     let points = parse_input(input);
     let edges = calculate_edges(&points);

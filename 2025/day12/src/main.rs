@@ -53,7 +53,8 @@ fn parse_input(input: &str) -> (Vec<usize>, Vec<Area>) {
 }
 
 fn main() {
-    let input = include_str!("../day12.txt");
+    let input = aoc::input(2025, 12);
+    let input = input.as_str();
 
     let (shapes, areas) = parse_input(input);
 

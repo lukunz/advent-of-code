@@ -100,7 +100,8 @@ fn part2(map: &Map) -> usize {
 }
 
 fn main() {
-    let input = include_str!("../../../inputs/2026/day03.txt");
+    let input = aoc::input(2026, 3);
+    let input = input.as_str();
 
     let map = Map::from_input(input);
 

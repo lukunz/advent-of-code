@@ -2,7 +2,8 @@ use bit_set::BitSet;
 use std::collections::{HashMap, HashSet};
 
 fn main() {
-    let data = include_str!("../day23.txt");
+    let data = aoc::input(2024, 23);
+    let data = data.as_str();
 
     let graph = parse_input(data);
 

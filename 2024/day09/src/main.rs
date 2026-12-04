@@ -7,7 +7,7 @@ enum Block {
 }
 
 fn main() {
-    let data = include_str!("../day09.txt");
+    let data = aoc::input(2024, 9);
 
     let input = data
         .trim()

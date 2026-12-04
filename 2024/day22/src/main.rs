@@ -3,7 +3,7 @@ use std::collections::HashMap;
 type Seq = (isize, isize, isize, isize);
 
 fn main() {
-    let data = include_str!("../day22.txt");
+    let data = aoc::input(2024, 22);
 
     let number_of_secrets = 2000;
     let init_secrets: Vec<usize> = data.lines().map(|line| line.parse().unwrap()).collect();

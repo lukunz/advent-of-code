@@ -1,5 +1,6 @@
 fn main() {
-    let data = include_str!("../day04.txt");
+    let data = aoc::input(2024, 4);
+    let data = data.as_str();
 
     let width = data.find('\n').unwrap() + 1;
     let mut part1_count = 0;

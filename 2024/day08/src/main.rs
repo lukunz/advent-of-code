@@ -27,7 +27,7 @@ impl Position {
 }
 
 fn main() {
-    let data = include_str!("../day08.txt");
+    let data = aoc::input(2024, 8);
 
     let width = data.find('\n').expect("Input is in wrong format") as i64;
     let height = data.lines().count() as i64;

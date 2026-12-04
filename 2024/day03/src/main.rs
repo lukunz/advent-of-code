@@ -5,7 +5,8 @@ enum Token {
 }
 
 fn main() {
-    let data = include_str!("../day03.txt");
+    let data = aoc::input(2024, 3);
+    let data = data.as_str();
     let mut rest = data;
     let mut tokens: Vec<Token> = Vec::new();
 

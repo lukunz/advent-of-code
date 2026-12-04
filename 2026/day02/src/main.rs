@@ -36,7 +36,8 @@ fn calculate_distance(program: &[i64]) -> i64 {
 }
 
 fn main() {
-    let data = include_str!("../../../inputs/2026/day02.txt");
+    let data = aoc::input(2026, 2);
+    let data = data.as_str();
 
     let mut program = parse(data);
 

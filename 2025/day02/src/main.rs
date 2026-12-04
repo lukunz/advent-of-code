@@ -50,7 +50,8 @@ fn find_ids(start: &str, end: &str, num_repeats: usize, ids: &mut HashSet<u64>) 
 }
 
 fn main() {
-    let data = include_str!("../day02.txt").trim();
+    let data = aoc::input(2025, 2);
+    let data = data.trim();
 
     let ranges = data
         .split(',')

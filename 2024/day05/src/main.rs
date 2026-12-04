@@ -37,7 +37,7 @@ fn sum_middles(updates: &[Vec<u32>]) -> u32 {
 }
 
 fn main() {
-    let data = include_str!("../day05.txt");
+    let data = aoc::input(2024, 5);
 
     let (rules, updates) = data.split_once("\n\n").expect("Input has wrong format");
 

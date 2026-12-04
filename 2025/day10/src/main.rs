@@ -78,7 +78,8 @@ fn part1(input: &str) -> u64 {
 }
 
 fn main() {
-    let input = include_str!("../day10.txt");
+    let input = aoc::input(2025, 10);
+    let input = input.as_str();
 
     println!("Day 10 Part 1: {}", part1(input));
 }

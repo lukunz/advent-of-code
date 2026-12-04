@@ -125,7 +125,8 @@ fn part2(graph: &Graph, rgraph: &Graph) -> u64 {
 }
 
 fn main() {
-    let input = include_str!("../day11.txt");
+    let input = aoc::input(2025, 11);
+    let input = input.as_str();
 
     let graph = parse_input(input);
     let rgraph = reverse_graph(&graph);

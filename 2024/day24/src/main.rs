@@ -7,7 +7,7 @@ enum Op {
 }
 
 fn main() {
-    let data = include_str!("../day24.txt");
+    let data = aoc::input(2024, 24);
 
     let (value_lines, ops_lines) = data.split_once("\n\n").unwrap();
 

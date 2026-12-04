@@ -54,7 +54,7 @@ fn part2(steps: &Vec<i32>) -> i32 {
 }
 
 fn main() {
-    let data = include_str!("../day01.txt");
+    let data = aoc::input(2025, 1);
 
     let lines = data.lines().collect();
     let steps = parse_steps(&lines);

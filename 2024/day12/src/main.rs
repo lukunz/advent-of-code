@@ -79,7 +79,7 @@ struct Region<'a> {
 }
 
 fn main() {
-    let data = include_str!("../day12.txt");
+    let data = aoc::input(2024, 12);
 
     let map = data
         .lines()

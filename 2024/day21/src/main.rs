@@ -287,7 +287,7 @@ impl<'a> Level<'a> {
 }
 
 fn main() {
-    let data = include_str!("../day21.txt");
+    let data = aoc::input(2024, 21);
 
     let codes: Vec<Vec<char>> = data.lines().map(|line| line.chars().collect()).collect();
 

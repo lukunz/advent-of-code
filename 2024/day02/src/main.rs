@@ -1,5 +1,5 @@
 fn main() {
-    let data = include_str!("../day02.txt");
+    let data = aoc::input(2024, 2);
     let reports = data
         .lines()
         .map(|line| {

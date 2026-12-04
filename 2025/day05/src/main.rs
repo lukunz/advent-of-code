@@ -31,7 +31,8 @@ fn intersect(
 }
 
 fn main() {
-    let data = include_str!("../day05.txt");
+    let data = aoc::input(2025, 5);
+    let data = data.as_str();
 
     let (mut ranges, ids) = parse_input(data);
 

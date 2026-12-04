@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 fn main() {
-    let data = include_str!("../../../inputs/2026/day01.txt");
+    let data = aoc::input(2026, 1);
 
     let mut counts: HashMap<u64, usize> = HashMap::new();
 

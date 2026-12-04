@@ -107,7 +107,8 @@ impl Map {
 }
 
 fn main() {
-    let data = include_str!("../day20.txt");
+    let data = aoc::input(2024, 20);
+    let data = data.as_str();
 
     let map = Map::new(data);
     let costs = walk_map(&map, map.start);

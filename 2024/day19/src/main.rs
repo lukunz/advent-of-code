@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 fn main() {
-    let data = include_str!("../day19.txt");
+    let data = aoc::input(2024, 19);
 
     let (towels_input, designs_input) = data.split_once("\n\n").expect("Input in wrong format");
 

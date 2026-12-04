@@ -67,7 +67,7 @@ impl Robot {
 fn main() {
     let map_width = 101;
     let map_height = 103;
-    let data = include_str!("../day14.txt");
+    let data = aoc::input(2024, 14);
 
     let robots = data.lines().map(Robot::from_str).collect::<Vec<_>>();
 

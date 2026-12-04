@@ -14,7 +14,7 @@ fn find_largest(bank: &[char]) -> (char, usize) {
 }
 
 fn main() {
-    let data = include_str!("../day03.txt");
+    let data = aoc::input(2025, 3);
 
     let banks: Vec<Vec<char>> = data
         .lines()

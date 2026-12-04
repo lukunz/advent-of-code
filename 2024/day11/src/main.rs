@@ -6,7 +6,7 @@ enum BlinkResult {
 }
 
 fn main() {
-    let data = include_str!("../day10.txt");
+    let data = aoc::input(2024, 11);
 
     let stones = data
         .split_whitespace()

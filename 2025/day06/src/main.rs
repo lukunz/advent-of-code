@@ -118,7 +118,8 @@ fn parse_part2(input: &str) -> Vec<Group> {
 }
 
 fn main() {
-    let input = include_str!("../day06.txt");
+    let input = aoc::input(2025, 6);
+    let input = input.as_str();
 
     let result_part1: u64 = parse_part1(input).iter().map(|group| group.execute()).sum();
     println!("Day 06 Part 1: {}", result_part1);

@@ -161,7 +161,8 @@ fn part2(map: &Map) -> u64 {
 }
 
 fn main() {
-    let input = include_str!("../day07.txt");
+    let input = aoc::input(2025, 7);
+    let input = input.as_str();
 
     let map = parse_input(input);
 

@@ -56,7 +56,7 @@ impl Map {
 }
 
 fn main() {
-    let data = include_str!("../day10.txt");
+    let data = aoc::input(2024, 10);
 
     let tiles = data
         .lines()

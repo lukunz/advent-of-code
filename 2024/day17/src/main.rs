@@ -44,7 +44,7 @@ impl State {
 }
 
 fn main() {
-    let data = include_str!("../day17.txt");
+    let data = aoc::input(2024, 17);
 
     let (register_input, program_input) = data.split_once("\n\n").unwrap();
 

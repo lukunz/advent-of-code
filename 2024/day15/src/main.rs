@@ -105,7 +105,7 @@ impl Map {
 }
 
 fn main() {
-    let data = include_str!("../day15.txt");
+    let data = aoc::input(2024, 15);
 
     let (map_input, dir_input) = data.split_once("\n\n").expect("Input in wrong format");
 

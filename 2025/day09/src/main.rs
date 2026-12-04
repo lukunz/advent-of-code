@@ -292,7 +292,8 @@ fn part2(points: &[Point]) -> u64 {
 }
 
 fn main() {
-    let input = include_str!("../day09.txt");
+    let input = aoc::input(2025, 9);
+    let input = input.as_str();
 
     let points = parse_input(input);
 

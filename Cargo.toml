@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "aoc",
     "2022/day*",
     "2023/day*",
     "2024/day*",
@@ -7,3 +8,11 @@ members = [
     "2026/day*",
 ]
 resolver = "2"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+aoc = { path = "aoc" }
+divan = "0.1"
+

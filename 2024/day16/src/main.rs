@@ -159,7 +159,8 @@ impl PartialOrd for State<'_> {
 }
 
 fn main() {
-    let data = include_str!("../day16.txt");
+    let data = aoc::input(2024, 16);
+    let data = data.as_str();
 
     let map = Map::from_str(data);
     let nodes = find_nodes(&map);

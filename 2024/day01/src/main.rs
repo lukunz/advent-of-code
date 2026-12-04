@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 fn main() {
-    let data = include_str!("../day01.txt");
+    let data = aoc::input(2024, 1);
 
     let mut list1 = Vec::new();
     let mut list2 = Vec::new();

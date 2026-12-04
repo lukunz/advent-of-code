@@ -77,7 +77,8 @@ impl PartialOrd for Node {
 }
 
 fn main() {
-    let data = include_str!("../day18.txt");
+    let data = aoc::input(2024, 18);
+    let data = data.as_str();
     let map_width = 71;
     let map_height = 71;
     let number_of_blocks = 1024;

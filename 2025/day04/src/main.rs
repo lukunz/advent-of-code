@@ -63,7 +63,8 @@ fn find_removable_rolls(map: &[Vec<Tile>], removable_rolls: &mut Vec<Point>) {
 }
 
 fn main() {
-    let data = include_str!("../day04.txt");
+    let data = aoc::input(2025, 4);
+    let data = data.as_str();
 
     let mut map = parse_map(data);
 
