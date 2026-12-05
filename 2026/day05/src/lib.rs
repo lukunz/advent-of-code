@@ -34,19 +34,17 @@ fn parse(input: &str) -> Vec<Op> {
         .trim()
         .split(" ")
         .map(|s| s.trim_matches(['[', ']']))
-        .map(|code| {
-            match code.chars().next() {
-                Some('*') => Op::Mul(code[1..].parse().unwrap()),
-                Some('/') => Op::Div(code[1..].parse().unwrap()),
-                Some('o') => Op::Oct,
-                Some('b') => Op::Bksp,
-                Some(_) if code.len() == 1 => Op::Add(code.parse().unwrap()),
-                Some(_) => {
-                    let (first, last) = code.split_once("->").unwrap();
-                    Op::Swp(first.parse().unwrap(), last.parse().unwrap())
-                }
-                None => panic!("unknown operation"),
+        .map(|code| match code.chars().next() {
+            Some('*') => Op::Mul(code[1..].parse().unwrap()),
+            Some('/') => Op::Div(code[1..].parse().unwrap()),
+            Some('o') => Op::Oct,
+            Some('b') => Op::Bksp,
+            Some(_) if code.len() == 1 => Op::Add(code.parse().unwrap()),
+            Some(_) => {
+                let (first, last) = code.split_once("->").unwrap();
+                Op::Swp(first.parse().unwrap(), last.parse().unwrap())
             }
+            None => panic!("unknown operation"),
         })
         .collect()
 }
@@ -71,8 +69,39 @@ pub fn part1(input: &str) -> usize {
     values.into_iter().sum::<u64>() as usize
 }
 
-pub fn part2(_input: &str) -> usize {
-    0
+pub fn part2(input: &str) -> usize {
+    let buttons = parse(input);
+
+    let mut values: HashSet<u64> = HashSet::new();
+    let mut last_values: HashSet<u64> = HashSet::new();
+    let mut new_values: HashSet<u64> = HashSet::new();
+    last_values.insert(0);
+
+    loop {
+        for op in buttons.iter() {
+            for value in last_values.iter() {
+                let new_value = apply_op(op, *value);
+
+                if new_value < 10000 {
+                    new_values.insert(new_value);
+                }
+            }
+        }
+
+        if new_values.is_empty() {
+            break;
+        }
+
+        last_values.clear();
+
+        for value in new_values.drain() {
+            if values.insert(value) {
+                last_values.insert(value);
+            }
+        }
+    }
+
+    values.into_iter().sum::<u64>() as usize
 }
 
 #[cfg(test)]
@@ -89,9 +118,9 @@ mod tests {
 
     #[test]
     fn test_part2_example() {
-        let input = "";
+        let input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         let part2_result = part2(input);
 
-        assert_eq!(part2_result, 0);
+        assert_eq!(part2_result, 35332647);
     }
 }
