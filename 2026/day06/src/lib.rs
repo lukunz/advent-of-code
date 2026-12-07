@@ -1,3 +1,39 @@
+pub static TARGET_NODE_ID: usize = 2026;
+pub static ANCHORS: [(usize, Point); 3] = [
+    (1, Point { x: 47, y: 30 }),
+    (2, Point { x: 29, y: 59 }),
+    (3, Point { x: 56, y: 35 }),
+];
+
+pub static TEST_TARGET_NODE_ID: usize = 7;
+pub static TEST_ANCHORS: [(usize, Point); 3] = [
+    (1, Point { x: 11, y: 20 }),
+    (2, Point { x: 10, y: 22 }),
+    (3, Point { x: 12, y: 20 }),
+];
+
+#[derive(Eq, PartialEq, Debug)]
+pub struct Point {
+    x: i64,
+    y: i64,
+}
+
+impl Point {
+    fn rotate_90deg(&mut self) {
+        let new_x = self.y;
+        self.y = -self.x;
+        self.x = new_x;
+    }
+
+    fn flip_x(&mut self) {
+        self.y = -self.y;
+    }
+
+    fn flip_y(&mut self) {
+        self.x = -self.x;
+    }
+}
+
 #[derive(Debug)]
 struct Node {
     id: usize,
@@ -75,6 +111,15 @@ impl Map {
 
     fn get(&self, x: usize, y: usize) -> usize {
         self.grid[x + self.width * y]
+    }
+
+    fn find(&self, value: usize) -> Option<Point> {
+        let (index, _) = self.grid.iter().enumerate().find(|(_, v)| **v == value)?;
+
+        Some(Point {
+            x: (index % self.width) as i64,
+            y: (index / self.width) as i64,
+        })
     }
 }
 
@@ -166,13 +211,19 @@ pub fn build_map(graph: &Graph) -> Map {
             let top = graph.node(top_id);
             let left = graph.node(left_id);
 
-            let node_ids: Vec<usize> = top.neighbours()
+            let node_ids: Vec<usize> = top
+                .neighbours()
                 .iter()
                 .copied()
                 .filter(|&node_id| {
-                    node_id != top_left_id && left.neighbours().iter().find(|&node_id2| *node_id2 == node_id).is_some()
-                }
-            ).collect();
+                    node_id != top_left_id
+                        && left
+                            .neighbours()
+                            .iter()
+                            .find(|&node_id2| *node_id2 == node_id)
+                            .is_some()
+                })
+                .collect();
 
             assert_eq!(node_ids.len(), 1);
 
@@ -190,33 +241,99 @@ pub fn part1(input: &str) -> usize {
     map.get(map.width / 2, map.height / 2)
 }
 
-pub fn part2(input: &str) -> usize {
-    0
+pub fn part2(input: &str, anchors: &[(usize, Point); 3], target_node_id: usize) -> String {
+    let graph = parse(input);
+    let map = build_map(&graph);
+
+    let a = &anchors[0].1;
+    let b = &anchors[1].1;
+    let c = &anchors[2].1;
+
+    let mut a_b = Point {
+        x: b.x - a.x,
+        y: b.y - a.y,
+    };
+    let mut a_c = Point {
+        x: c.x - a.x,
+        y: c.y - a.y,
+    };
+
+    let actual_a = map.find(anchors[0].0).unwrap();
+    let actual_b = map.find(anchors[1].0).unwrap();
+    let actual_c = map.find(anchors[2].0).unwrap();
+
+    let test_a_b = Point {
+        x: actual_b.x - actual_a.x,
+        y: actual_b.y - actual_a.y,
+    };
+    let test_a_c = Point {
+        x: actual_c.x - actual_a.x,
+        y: actual_c.y - actual_a.y,
+    };
+
+    let target = map.find(target_node_id).unwrap();
+
+    let mut offest_to_target = Point {
+        x: target.x - actual_a.x,
+        y: target.y - actual_a.y,
+    };
+
+    let mut found = false;
+
+    'outer: for _ in 0..4 {
+        for _ in 0..2 {
+            if a_b == test_a_b && a_c == test_a_c {
+                found = true;
+                break 'outer;
+            }
+
+            a_b.flip_y();
+            a_c.flip_y();
+            offest_to_target.flip_y();
+
+            if a_b == test_a_b && a_c == test_a_c {
+                found = true;
+                break 'outer;
+            }
+
+            a_b.flip_x();
+            a_c.flip_x();
+            offest_to_target.flip_x();
+        }
+
+        a_b.rotate_90deg();
+        a_c.rotate_90deg();
+        offest_to_target.rotate_90deg();
+    }
+
+    assert!(found);
+
+    format!("{},{}", a.x + offest_to_target.x, a.y + offest_to_target.y)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[test]
-    fn test_part1_example() {
-        let input = "7-8
+    static TEST_INPUT: &str = "7-8
 6-9,8
 1-4,6
 5-7,6,2
 9-2,4
 3-1
 8-3";
-        let part1_result = part1(input);
+
+    #[test]
+    fn test_part1_example() {
+        let part1_result = part1(TEST_INPUT);
 
         assert_eq!(part1_result, 6);
     }
 
     #[test]
     fn test_part2_example() {
-        let input = "";
-        let part2_result = part2(input);
+        let part2_result = part2(TEST_INPUT, &TEST_ANCHORS, TEST_TARGET_NODE_ID);
 
-        assert_eq!(part2_result, 0);
+        assert_eq!(part2_result, "12,22");
     }
 }

@@ -1,4 +1,4 @@
-use aoc2026_day06::{Graph, Map, build_map, parse, part1, part2};
+use aoc2026_day06::{ANCHORS, Graph, Map, TEST_TARGET_NODE_ID, build_map, parse, part1, part2};
 use divan::black_box;
 use std::sync::LazyLock;
 
@@ -29,6 +29,6 @@ fn bench_part1() -> usize {
 }
 
 #[divan::bench]
-fn bench_part2() -> usize {
-    part2(black_box(&INPUT))
+fn bench_part2() -> String {
+    part2(black_box(&INPUT), &ANCHORS, TEST_TARGET_NODE_ID)
 }
