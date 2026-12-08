@@ -386,6 +386,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc2026-day07"
+version = "0.1.0"
+dependencies = [
+ "aoc",
+ "divan",
+]
+
+[[package]]
 name = "aod2023"
 version = "0.1.0"
 dependencies = [
